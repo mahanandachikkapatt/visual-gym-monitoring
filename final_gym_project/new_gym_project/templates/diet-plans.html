@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <h1 class="text-4xl font-bold text-center mb-8 text-blue-700">Diet Plans</h1>
+    
+    <!-- Nutrition Overview -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white/80 backdrop-blur rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h3 class="text-lg font-bold text-blue-700">Daily Calories</h3>
+            <p id="daily-calories" class="text-3xl font-bold mt-2 text-slate-900">2000</p>
+            <p class="text-sm text-slate-500 mt-1">kcal</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h3 class="text-lg font-bold text-blue-700">Protein</h3>
+            <p id="daily-protein" class="text-3xl font-bold mt-2 text-slate-900">120</p>
+            <p class="text-sm text-slate-500 mt-1">grams</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h3 class="text-lg font-bold text-blue-700">Carbs</h3>
+            <p id="daily-carbs" class="text-3xl font-bold mt-2 text-slate-900">250</p>
+            <p class="text-sm text-slate-500 mt-1">grams</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h3 class="text-lg font-bold text-blue-700">Fat</h3>
+            <p id="daily-fat" class="text-3xl font-bold mt-2 text-slate-900">65</p>
+            <p class="text-sm text-slate-500 mt-1">grams</p>
+        </div>
+    </div>
+
+    <!-- Meal Plan Generator -->
+    <div class="bg-white/80 backdrop-blur rounded-lg p-6 border border-blue-100 shadow-sm mb-8">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold text-slate-900">Generate Meal Plan</h2>
+            <button onclick="showMealModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
+                + Add Meal
+            </button>
+        </div>
+        
+        <!-- Quick Meal Templates -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div onclick="addQuickMeal('breakfast')" class="bg-white p-4 rounded-lg cursor-pointer border border-blue-100 hover:bg-blue-50 transition-all shadow-sm">
+                <h3 class="text-lg font-bold text-blue-700 mb-2">Breakfast</h3>
+                <p class="text-sm text-slate-600">High Protein</p>
+                <div class="mt-2 text-xs text-slate-500">~400 calories</div>
+            </div>
+            <div onclick="addQuickMeal('lunch')" class="bg-white p-4 rounded-lg cursor-pointer border border-blue-100 hover:bg-blue-50 transition-all shadow-sm">
+                <h3 class="text-lg font-bold text-blue-700 mb-2">Lunch</h3>
+                <p class="text-sm text-slate-600">Balanced</p>
+                <div class="mt-2 text-xs text-slate-500">~600 calories</div>
+            </div>
+            <div onclick="addQuickMeal('dinner')" class="bg-white p-4 rounded-lg cursor-pointer border border-blue-100 hover:bg-blue-50 transition-all shadow-sm">
+                <h3 class="text-lg font-bold text-blue-700 mb-2">Dinner</h3>
+                <p class="text-sm text-slate-600">Light & Healthy</p>
+                <div class="mt-2 text-xs text-slate-500">~500 calories</div>
+            </div>
+            <div onclick="addQuickMeal('snack')" class="bg-white p-4 rounded-lg cursor-pointer border border-blue-100 hover:bg-blue-50 transition-all shadow-sm">
+                <h3 class="text-lg font-bold text-blue-700 mb-2">Snack</h3>
+                <p class="text-sm text-slate-600">Energy Boost</p>
+                <div class="mt-2 text-xs text-slate-500">~200 calories</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Today's Meal Plan -->
+    <div class="bg-white/80 backdrop-blur rounded-lg p-6 border border-blue-100 shadow-sm mb-8">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold text-slate-900">Today's Meal Plan</h2>
+            <div class="flex space-x-2">
+                <select id="meal-filter" class="bg-white border border-blue-200 rounded-lg px-3 py-2 text-sm text-slate-700">
+                    <option value="">All Meals</option>
+                    <option value="breakfast">Breakfast</option>
+                    <option value="lunch">Lunch</option>
+                    <option value="dinner">Dinner</option>
+                    <option value="snack">Snack</option>
+                </select>
+            </div>
+        </div>
+        
+        <div id="today-meals" class="space-y-4">
+            <p class="text-slate-500">Loading today's meals...</p>
+        </div>
+        
+        <!-- Daily Summary -->
+        <div class="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-100">
+            <div class="grid grid-cols-4 gap-4 text-center">
+                <div>
+                    <div class="text-sm text-slate-600">Total Calories</div>
+                    <div id="total-calories-consumed" class="text-lg font-bold text-blue-700">0</div>
+                </div>
+                <div>
+                    <div class="text-sm text-slate-600">Protein</div>
+                    <div id="total-protein-consumed" class="text-lg font-bold text-blue-700">0g</div>
+                </div>
+                <div>
+                    <div class="text-sm text-slate-600">Carbs</div>
+                    <div id="total-carbs-consumed" class="text-lg font-bold text-blue-700">0g</div>
+                </div>
+                <div>
+                    <div class="text-sm text-slate-600">Fat</div>
+                    <div id="total-fat-consumed" class="text-lg font-bold text-blue-700">0g</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommended Diet Plans -->
+    <div class="bg-white/80 backdrop-blur rounded-lg p-6 border border-blue-100 shadow-sm mb-8">
+        <h2 class="text-2xl font-bold mb-4 text-slate-900">Recommended for Your Goals</h2>
+        <div id="recommended-diets" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <p class="text-slate-500 col-span-3">Loading recommendations...</p>
+        </div>
+    </div>
+
+    <!-- Diet Programs -->
+    <div class="bg-white/80 backdrop-blur rounded-lg p-6 border border-blue-100 shadow-sm mb-8">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold text-slate-900">Diet Programs</h2>
+            <div class="flex space-x-2">
+                <select id="diet-filter" class="bg-white border border-blue-200 rounded-lg px-3 py-2 text-sm text-slate-700">
+                    <option value="">All Programs</option>
+                    <option value="weight_loss">Weight Loss</option>
+                    <option value="muscle_gain">Muscle Gain</option>
+                    <option value="keto">Keto</option>
+                    <option value="vegan">Vegan</option>
+                </select>
+            </div>
+        </div>
+        
+        <div id="diet-programs" class="space-y-4">
+            <p class="text-slate-500">Loading diet programs...</p>
+        </div>
+    </div>
+
+    <!-- Nutrition Tips -->
+    <div class="bg-white/80 backdrop-blur rounded-lg p-6 border border-blue-100 shadow-sm">
+        <h2 class="text-2xl font-bold mb-4 text-slate-900">Nutrition Tips</h2>
+        <div id="nutrition-tips" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-4 rounded-lg border border-blue-100 shadow-sm">
+                <h3 class="text-lg font-bold text-blue-700 mb-2">Hydration</h3>
+                <p class="text-sm text-slate-600">Drink at least 8 glasses of water daily. Proper hydration improves metabolism and energy levels.</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg border border-blue-100 shadow-sm">
+                <h3 class="text-lg font-bold text-blue-700 mb-2">Protein Timing</h3>
+                <p class="text-sm text-slate-600">Consume protein within 30 minutes after workout for optimal muscle recovery.</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg border border-blue-100 shadow-sm">
+                <h3 class="text-lg font-bold text-blue-700 mb-2">Meal Frequency</h3>
+                <p class="text-sm text-slate-600">Eat 5-6 small meals throughout the day to maintain stable blood sugar levels.</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg border border-blue-100 shadow-sm">
+                <h3 class="text-lg font-bold text-blue-700 mb-2">Balanced Macros</h3>
+                <p class="text-sm text-slate-600">Aim for 40% carbs, 30% protein, and 30% fat for optimal performance and health.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Meal Modal -->
+<div id="meal-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4 border border-blue-100 shadow-xl">
+        <h3 class="text-xl font-bold mb-4 text-slate-900">Add Meal</h3>
+        <form id="meal-form" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium mb-2 text-slate-700">Meal Type</label>
+                <select id="meal-type" required class="w-full bg-white border border-blue-200 rounded-lg px-4 py-2 text-slate-700">
+                    <option value="">Select Meal Type</option>
+                    <option value="breakfast">Breakfast</option>
+                    <option value="lunch">Lunch</option>
+                    <option value="dinner">Dinner</option>
+                    <option value="snack">Snack</option>
+                </select>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium mb-2 text-slate-700">Food Name</label>
+                <input type="text" id="food-name" required placeholder="Enter food name" 
+                       class="w-full bg-white border border-blue-200 rounded-lg px-4 py-2 text-slate-700">
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2 text-slate-700">Calories</label>
+                    <input type="number" id="meal-calories" min="0" required placeholder="Calories" 
+                           class="w-full bg-white border border-blue-200 rounded-lg px-4 py-2 text-slate-700">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2 text-slate-700">Serving Size</label>
+                    <input type="text" id="serving-size" placeholder="e.g., 1 cup" 
+                           class="w-full bg-white border border-blue-200 rounded-lg px-4 py-2 text-slate-700">
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2 text-slate-700">Protein (g)</label>
+                    <input type="number" id="meal-protein" min="0" step="0.1" placeholder="Protein" 
+                           class="w-full bg-white border border-blue-200 rounded-lg px-4 py-2 text-slate-700">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2 text-slate-700">Carbs (g)</label>
+                    <input type="number" id="meal-carbs" min="0" step="0.1" placeholder="Carbs" 
+                           class="w-full bg-white border border-blue-200 rounded-lg px-4 py-2 text-slate-700">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2 text-slate-700">Fat (g)</label>
+                    <input type="number" id="meal-fat" min="0" step="0.1" placeholder="Fat" 
+                           class="w-full bg-white border border-blue-200 rounded-lg px-4 py-2 text-slate-700">
+                </div>
+            </div>
+            
+            <div class="flex space-x-3">
+                <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-bold">
+                    Add Meal
+                </button>
+                <button type="button" onclick="closeModal('meal-modal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-900 py-2 rounded-lg font-bold">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Diet Details Modal -->
+<div id="diet-details-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 max-w-2xl w-full mx-4 max-h-screen overflow-y-auto border border-blue-100 shadow-xl">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-bold text-slate-900">Diet Plan Details</h3>
+            <button onclick="closeModal('diet-details-modal')" class="text-slate-500 hover:text-slate-900">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="diet-details-content" class="space-y-4 text-slate-700">
+            <!-- Dynamic content -->
+        </div>
+    </div>
+</div>
+
+<script src="/static/js/diet-plans.js"></script>
+{% endblock %}

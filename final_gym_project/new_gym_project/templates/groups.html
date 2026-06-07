@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <h1 class="text-4xl font-bold text-center mb-8 text-green-400">Fitness Groups</h1>
+    
+    <!-- Groups Overview -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+            <h3 class="text-lg font-bold text-blue-400">Your Groups</h3>
+            <p id="your-groups" class="text-3xl font-bold mt-2">0</p>
+        </div>
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+            <h3 class="text-lg font-bold text-green-400">Group Activities</h3>
+            <p id="group-activities" class="text-3xl font-bold mt-2">0</p>
+        </div>
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+            <h3 class="text-lg font-bold text-yellow-400">Friends Online</h3>
+            <p id="friends-online" class="text-3xl font-bold mt-2">0</p>
+        </div>
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+            <h3 class="text-lg font-bold text-purple-400">Group Rank</h3>
+            <p id="group-rank" class="text-3xl font-bold mt-2">--</p>
+        </div>
+    </div>
+
+    <!-- Create Group -->
+    <div class="bg-gray-800 rounded-lg p-6 border border-gray-700 mb-8">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold">Create or Join Groups</h2>
+            <button onclick="showCreateGroupModal()" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg">
+                + Create Group
+            </button>
+        </div>
+        
+        <!-- Quick Join -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div onclick="joinQuickGroup('beginner')" class="bg-gray-700 p-4 rounded-lg cursor-pointer hover:bg-gray-600 transition-all">
+                <h3 class="text-lg font-bold text-green-400 mb-2">Beginners Circle</h3>
+                <p class="text-sm text-gray-300">Perfect for fitness newcomers</p>
+                <div class="mt-2 text-xs text-gray-400">234 members</div>
+            </div>
+            <div onclick="joinQuickGroup('weight_loss')" class="bg-gray-700 p-4 rounded-lg cursor-pointer hover:bg-gray-600 transition-all">
+                <h3 class="text-lg font-bold text-blue-400 mb-2">Weight Loss Warriors</h3>
+                <p class="text-sm text-gray-300">Support for weight loss journey</p>
+                <div class="mt-2 text-xs text-gray-400">567 members</div>
+            </div>
+            <div onclick="joinQuickGroup('strength')" class="bg-gray-700 p-4 rounded-lg cursor-pointer hover:bg-gray-600 transition-all">
+                <h3 class="text-lg font-bold text-purple-400 mb-2">Strength Builders</h3>
+                <p class="text-sm text-gray-300">Muscle building community</p>
+                <div class="mt-2 text-xs text-gray-400">423 members</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Your Groups -->
+    <div class="bg-gray-800 rounded-lg p-6 border border-gray-700 mb-8">
+        <h2 class="text-2xl font-bold mb-4">Your Groups</h2>
+        <div id="your-groups-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <p class="text-gray-400 col-span-2">No groups yet. Join one to get started!</p>
+        </div>
+    </div>
+
+    <!-- Available Groups -->
+    <div class="bg-gray-800 rounded-lg p-6 border border-gray-700 mb-8">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold">Discover Groups</h2>
+            <div class="flex space-x-2">
+                <select id="group-filter" class="bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm">
+                    <option value="">All Groups</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                    <option value="weight_loss">Weight Loss</option>
+                    <option value="strength">Strength</option>
+                </select>
+            </div>
+        </div>
+        
+        <div id="available-groups" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <p class="text-gray-400 col-span-3">Loading groups...</p>
+        </div>
+    </div>
+
+    <!-- Group Activity Feed -->
+    <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+        <h2 class="text-2xl font-bold mb-4">Group Activity</h2>
+        <div id="group-activity" class="space-y-4">
+            <p class="text-gray-400">No recent group activity</p>
+        </div>
+    </div>
+</div>
+
+<!-- Create Group Modal -->
+<div id="create-group-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-gray-800 rounded-lg p-6 max-w-md w-full mx-4">
+        <h3 class="text-xl font-bold mb-4">Create New Group</h3>
+        <form id="create-group-form" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium mb-2">Group Name</label>
+                <input type="text" id="group-name" required placeholder="Enter group name" 
+                       class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium mb-2">Description</label>
+                <textarea id="group-description" rows="3" required placeholder="Describe your group..." 
+                          class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2"></textarea>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium mb-2">Group Type</label>
+                <select id="group-type" required class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2">
+                    <option value="">Select Type</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                    <option value="weight_loss">Weight Loss</option>
+                    <option value="strength">Strength</option>
+                    <option value="cardio">Cardio</option>
+                    <option value="general">General</option>
+                </select>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium mb-2">Privacy</label>
+                <select id="group-privacy" required class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2">
+                    <option value="public">Public - Anyone can join</option>
+                    <option value="private">Private - Invite only</option>
+                </select>
+            </div>
+            
+            <div class="flex space-x-3">
+                <button type="submit" class="flex-1 bg-green-600 hover:bg-green-700 py-2 rounded-lg font-bold">
+                    Create Group
+                </button>
+                <button type="button" onclick="closeModal('create-group-modal')" class="flex-1 bg-gray-600 hover:bg-gray-700 py-2 rounded-lg font-bold">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Group Details Modal -->
+<div id="group-details-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-gray-800 rounded-lg p-6 max-w-2xl w-full mx-4 max-h-screen overflow-y-auto">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-bold">Group Details</h3>
+            <button onclick="closeModal('group-details-modal')" class="text-gray-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="group-details-content" class="space-y-4">
+            <!-- Dynamic content -->
+        </div>
+    </div>
+</div>
+
+<!-- Group Chat Modal -->
+<div id="group-chat-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-gray-800 rounded-lg p-6 max-w-3xl w-full mx-4 max-h-screen flex flex-col" style="height: 80vh;">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-bold" id="chat-group-name">Group Chat</h3>
+            <button onclick="closeModal('group-chat-modal'); groupsManager.stopChatPolling();" class="text-gray-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        
+        <div id="chat-messages" class="flex-1 overflow-y-auto space-y-3 mb-4 bg-gray-900 rounded-lg p-4" style="min-height: 300px;">
+            <p class="text-gray-400 text-center">Loading messages...</p>
+        </div>
+        
+        <div class="flex space-x-2">
+            <input type="text" id="chat-input" placeholder="Type a message..." 
+                   class="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white"
+                   onkeypress="if(event.key === 'Enter') groupsManager.sendMessage();">
+            <button onclick="groupsManager.sendMessage()" class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg font-bold">
+                Send
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="/static/js/groups.js"></script>
+{% endblock %}

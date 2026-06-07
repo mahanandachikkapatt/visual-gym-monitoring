@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto">
+    <h1 class="text-4xl font-bold text-center mb-8 text-green-400">Gym Admin Dashboard</h1>
+    
+    <!-- Admin Stats Overview -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+            <h3 class="text-lg font-bold text-blue-400">Total Members</h3>
+            <p id="total-members" class="text-3xl font-bold mt-2">0</p>
+        </div>
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+            <h3 class="text-lg font-bold text-green-400">Active Today</h3>
+            <p id="active-today" class="text-3xl font-bold mt-2">0</p>
+        </div>
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+            <h3 class="text-lg font-bold text-yellow-400">Total Workouts</h3>
+            <p id="total-workouts" class="text-3xl font-bold mt-2">0</p>
+        </div>
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+            <h3 class="text-lg font-bold text-purple-400">Avg Progress</h3>
+            <p id="avg-progress" class="text-3xl font-bold mt-2">0%</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Members Management -->
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold">Gym Members</h2>
+                <button onclick="refreshMembers()" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg text-sm">
+                    Refresh
+                </button>
+            </div>
+            
+            <!-- Search and Filter -->
+            <div class="mb-4 space-y-3">
+                <input type="text" id="member-search" placeholder="Search members..." 
+                       class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2">
+                <div class="flex space-x-2">
+                    <select id="goal-filter" class="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-sm">
+                        <option value="">All Goals</option>
+                        <option value="weight_loss">Weight Loss</option>
+                        <option value="weight_gain">Weight Gain</option>
+                        <option value="muscle_building">Muscle Building</option>
+                    </select>
+                    <select id="activity-filter" class="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-sm">
+                        <option value="">All Activity</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="members-list" class="space-y-3 max-h-96 overflow-y-auto">
+                <p class="text-gray-400">Loading members...</p>
+            </div>
+        </div>
+        
+        <!-- Member Details -->
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+            <h2 class="text-2xl font-bold mb-4">Member Details</h2>
+            <div id="member-details" class="space-y-4">
+                <p class="text-gray-400">Select a member to view details</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Activity Monitoring -->
+    <div class="bg-gray-800 rounded-lg p-6 border border-gray-700 mt-8">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold">Recent Activities</h2>
+            <div class="flex space-x-2">
+                <button onclick="exportActivities()" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg text-sm">
+                    Export Data
+                </button>
+                <button onclick="refreshActivities()" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg text-sm">
+                    Refresh
+                </button>
+            </div>
+        </div>
+        
+        <div id="activities-list" class="space-y-3 max-h-64 overflow-y-auto">
+            <p class="text-gray-400">Loading activities...</p>
+        </div>
+    </div>
+
+    <!-- Progress Analytics -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+            <h2 class="text-2xl font-bold mb-4">Goal Progress Distribution</h2>
+            <div id="progress-chart" class="h-64 flex items-center justify-center">
+                <p class="text-gray-400">Chart loading...</p>
+            </div>
+        </div>
+        
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+            <h2 class="text-2xl font-bold mb-4">Workout Statistics</h2>
+            <div id="workout-stats" class="space-y-3">
+                <p class="text-gray-400">Loading statistics...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Member Management Modal -->
+<div id="member-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-gray-800 rounded-lg p-6 max-w-2xl w-full mx-4 max-h-screen overflow-y-auto">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-bold">Member Management</h3>
+            <button onclick="closeModal('member-modal')" class="text-gray-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="modal-content" class="space-y-4">
+            <!-- Dynamic content -->
+        </div>
+    </div>
+</div>
+
+<script src="/static/js/admin.js"></script>
+{% endblock %}

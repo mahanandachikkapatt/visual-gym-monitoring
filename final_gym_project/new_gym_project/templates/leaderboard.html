@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <h1 class="text-4xl font-bold text-center mb-8 text-blue-700">Leaderboard</h1>
+    
+    <!-- Leaderboard Overview -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white/80 backdrop-blur rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h3 class="text-lg font-bold text-blue-700">Your Rank</h3>
+            <p id="your-rank" class="text-3xl font-bold mt-2 text-slate-900">--</p>
+            <p class="text-sm text-slate-500 mt-1">Overall</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h3 class="text-lg font-bold text-blue-700">Weekly Points</h3>
+            <p id="your-weekly-points" class="text-3xl font-bold mt-2 text-slate-900">0</p>
+            <p class="text-sm text-slate-500 mt-1">This week</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h3 class="text-lg font-bold text-blue-700">Monthly Points</h3>
+            <p id="your-monthly-points" class="text-3xl font-bold mt-2 text-slate-900">0</p>
+            <p class="text-sm text-slate-500 mt-1">This month</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h3 class="text-lg font-bold text-blue-700">All Time</h3>
+            <p id="your-alltime-points" class="text-3xl font-bold mt-2 text-slate-900">0</p>
+            <p class="text-sm text-slate-500 mt-1">Total</p>
+        </div>
+    </div>
+
+    <!-- Time Period Selector -->
+    <div class="bg-white/80 backdrop-blur rounded-lg p-6 border border-blue-100 shadow-sm mb-8">
+        <div class="flex justify-between items-center">
+            <h2 class="text-2xl font-bold text-slate-900">Rankings</h2>
+            <div class="flex space-x-2">
+                <button onclick="showLeaderboard('weekly')" id="weekly-btn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm">
+                    Weekly
+                </button>
+                <button onclick="showLeaderboard('monthly')" id="monthly-btn" class="bg-white hover:bg-blue-50 border border-blue-200 text-blue-700 px-4 py-2 rounded-lg text-sm">
+                    Monthly
+                </button>
+                <button onclick="showLeaderboard('alltime')" id="alltime-btn" class="bg-white hover:bg-blue-50 border border-blue-200 text-blue-700 px-4 py-2 rounded-lg text-sm">
+                    All Time
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Performers -->
+    <div class="bg-white/80 backdrop-blur rounded-lg p-6 border border-blue-100 shadow-sm mb-8">
+        <h2 class="text-2xl font-bold mb-6 text-slate-900">Top Performers</h2>
+        
+        <!-- Podium -->
+        <div class="flex justify-center items-end mb-8 space-x-4">
+            <!-- 2nd Place -->
+            <div class="text-center">
+                <div class="bg-white p-4 rounded-lg mb-2 border border-blue-100 shadow-sm">
+                    <div class="w-20 h-20 bg-blue-50 border border-blue-100 rounded-full mx-auto mb-2 flex items-center justify-center">
+                        <span class="text-2xl font-bold text-blue-700">2</span>
+                    </div>
+                    <div id="second-place-name" class="font-bold text-slate-900">--</div>
+                    <div id="second-place-points" class="text-sm text-slate-500">0 pts</div>
+                </div>
+                <div class="bg-blue-100 h-16 rounded-lg"></div>
+            </div>
+            
+            <!-- 1st Place -->
+            <div class="text-center">
+                <div class="bg-blue-600 p-4 rounded-lg mb-2 border border-blue-200 shadow-sm">
+                    <div class="w-24 h-24 bg-white/90 rounded-full mx-auto mb-2 flex items-center justify-center border border-blue-200">
+                        <span class="text-3xl font-bold text-blue-700">1</span>
+                    </div>
+                    <div id="first-place-name" class="font-bold text-white">--</div>
+                    <div id="first-place-points" class="text-sm text-blue-100">0 pts</div>
+                </div>
+                <div class="bg-blue-600 h-20 rounded-lg"></div>
+            </div>
+            
+            <!-- 3rd Place -->
+            <div class="text-center">
+                <div class="bg-white p-4 rounded-lg mb-2 border border-blue-100 shadow-sm">
+                    <div class="w-20 h-20 bg-blue-50 border border-blue-100 rounded-full mx-auto mb-2 flex items-center justify-center">
+                        <span class="text-2xl font-bold text-blue-700">3</span>
+                    </div>
+                    <div id="third-place-name" class="font-bold text-slate-900">--</div>
+                    <div id="third-place-points" class="text-sm text-slate-500">0 pts</div>
+                </div>
+                <div class="bg-blue-100 h-12 rounded-lg"></div>
+            </div>
+        </div>
+        
+        <!-- Full Leaderboard -->
+        <div id="leaderboard-list" class="space-y-2">
+            <p class="text-slate-500">Loading leaderboard...</p>
+        </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="bg-white/80 backdrop-blur rounded-lg p-6 border border-blue-100 shadow-sm mb-8">
+        <h2 class="text-2xl font-bold mb-4 text-slate-900">Category Rankings</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+                <h3 class="text-lg font-bold text-blue-700 mb-3">Weight Loss Champions</h3>
+                <div id="weight-loss-leaderboard" class="space-y-2">
+                    <p class="text-slate-500 text-sm">Loading...</p>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold text-blue-700 mb-3">Muscle Builders</h3>
+                <div id="muscle-leaderboard" class="space-y-2">
+                    <p class="text-slate-500 text-sm">Loading...</p>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold text-blue-700 mb-3">Workout Warriors</h3>
+                <div id="workout-leaderboard" class="space-y-2">
+                    <p class="text-slate-500 text-sm">Loading...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievements -->
+    <div class="bg-white/80 backdrop-blur rounded-lg p-6 border border-blue-100 shadow-sm mb-8">
+        <h2 class="text-2xl font-bold mb-4 text-slate-900">Recent Achievements</h2>
+        <div id="recent-achievements" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="text-center text-slate-500 col-span-3">
+                <p>Loading achievements...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Your Stats -->
+    <div class="bg-white/80 backdrop-blur rounded-lg p-6 border border-blue-100 shadow-sm">
+        <h2 class="text-2xl font-bold mb-4 text-slate-900">Your Statistics</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <h3 class="text-lg font-bold text-blue-700 mb-3">Performance</h3>
+                <div class="space-y-2">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Total Workouts</span>
+                        <span id="total-workouts" class="font-bold text-slate-900">0</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Current Streak</span>
+                        <span id="current-streak" class="font-bold text-slate-900">0 days</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Best Streak</span>
+                        <span id="best-streak" class="font-bold text-slate-900">0 days</span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold text-blue-700 mb-3">Progress</h3>
+                <div class="space-y-2">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Goals Completed</span>
+                        <span id="goals-completed" class="font-bold text-slate-900">0</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Avg. Weekly Points</span>
+                        <span id="avg-weekly-points" class="font-bold text-slate-900">0</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Improvement Rate</span>
+                        <span id="improvement-rate" class="font-bold text-slate-900">--</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/js/leaderboard.js"></script>
+{% endblock %}

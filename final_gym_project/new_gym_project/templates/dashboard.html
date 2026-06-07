@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <!-- Avatar Section -->
+    <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm">
+        <h2 class="text-2xl font-bold mb-4 text-center text-slate-900">Your Avatar</h2>
+        <div id="avatar-container" class="w-full h-96 bg-slate-50 rounded-lg flex items-center justify-center border border-blue-100">
+            <div id="avatar-canvas" style="width: 100%; height: 100%;"></div>
+        </div>
+        <p class="text-center text-slate-500 mt-4 text-sm">Avatar changes based on your health stats</p>
+    </div>
+    
+    <!-- Stats Section -->
+    <div class="space-y-6">
+        <!-- Level & XP -->
+        <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold text-slate-900">Level <span id="level" class="text-blue-700">1</span></h2>
+                <div class="text-right">
+                    <span class="text-slate-500">XP: </span>
+                    <span id="xp" class="text-blue-700 font-bold">0</span>
+                </div>
+            </div>
+            <div class="w-full bg-blue-100 rounded-full h-4">
+                <div id="xp-bar" class="bg-blue-600 h-4 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex justify-between mt-2 text-sm text-slate-500">
+                <span>Streak: <span id="streak" class="text-blue-700 font-bold">0</span> days</span>
+            </div>
+        </div>
+        
+        <!-- Health Stats -->
+        <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h2 class="text-2xl font-bold mb-4 text-slate-900">Health Stats</h2>
+            
+            <div class="space-y-4">
+                <div>
+                    <div class="flex justify-between mb-1">
+                        <span class="text-slate-700">Fat</span>
+                        <span id="fat-value" class="text-slate-900">50</span>
+                    </div>
+                    <div class="w-full bg-blue-100 rounded-full h-3">
+                        <div id="fat-bar" class="bg-blue-500 h-3 rounded-full transition-all duration-500" style="width: 50%"></div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="flex justify-between mb-1">
+                        <span class="text-slate-700">Muscle</span>
+                        <span id="muscle-value" class="text-slate-900">50</span>
+                    </div>
+                    <div class="w-full bg-blue-100 rounded-full h-3">
+                        <div id="muscle-bar" class="bg-blue-600 h-3 rounded-full transition-all duration-500" style="width: 50%"></div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="flex justify-between mb-1">
+                        <span class="text-slate-700">Energy</span>
+                        <span id="energy-value" class="text-slate-900">100</span>
+                    </div>
+                    <div class="w-full bg-blue-100 rounded-full h-3">
+                        <div id="energy-bar" class="bg-sky-500 h-3 rounded-full transition-all duration-500" style="width: 100%"></div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="flex justify-between mb-1">
+                        <span class="text-slate-700">Health</span>
+                        <span id="health-value" class="text-slate-900">100</span>
+                    </div>
+                    <div class="w-full bg-blue-100 rounded-full h-3">
+                        <div id="health-bar" class="bg-blue-700 h-3 rounded-full transition-all duration-500" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Actions -->
+        <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h2 class="text-2xl font-bold mb-4 text-slate-900">Actions</h2>
+            
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="updateChoice('healthy_food')" class="bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-bold transition-all">
+                    🥗 Healthy Food
+                </button>
+                <button onclick="updateChoice('junk_food')" class="bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 py-3 rounded-lg font-bold transition-all">
+                    🍔 Junk Food
+                </button>
+                <button onclick="updateChoice('cardio')" class="bg-sky-600 hover:bg-sky-700 text-white py-3 rounded-lg font-bold transition-all">
+                    🏃 Cardio
+                </button>
+                <button onclick="updateChoice('strength')" class="bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-lg font-bold transition-all">
+                    🏋️ Strength
+                </button>
+                <button onclick="updateChoice('rest')" class="bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 py-3 rounded-lg font-bold transition-all">
+                    😴 Rest
+                </button>
+                <button onclick="updateChoice('overtraining')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 py-3 rounded-lg font-bold transition-all">
+                    😫 Overtrain
+                </button>
+            </div>
+        </div>
+        
+        <!-- Workout Log -->
+        <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h2 class="text-2xl font-bold mb-4 text-slate-900">Log Workout</h2>
+            
+            <div class="space-y-3">
+                <select id="workout-type" class="w-full bg-white border border-blue-200 rounded-lg px-4 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="cardio">Cardio</option>
+                    <option value="strength">Strength Training</option>
+                    <option value="hiit">HIIT</option>
+                </select>
+                <input type="number" id="workout-duration" placeholder="Duration (minutes)" 
+                    class="w-full bg-white border border-blue-200 rounded-lg px-4 py-2 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <input type="number" id="workout-calories" placeholder="Calories burned" 
+                    class="w-full bg-white border border-blue-200 rounded-lg px-4 py-2 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button onclick="logWorkout()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-bold transition-all">
+                    Log Workout
+                </button>
+            </div>
+        </div>
+        
+        <!-- Recommendations -->
+        <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h2 class="text-2xl font-bold mb-4 text-slate-900">Recommendations</h2>
+            <div id="recommendations" class="space-y-2">
+                <p class="text-slate-500">Loading recommendations...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/js/gym-avatar.js"></script>
+<script src="/static/js/main.js"></script>
+{% endblock %}

@@ -1,0 +1,322 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto">
+    <!-- Profile Summary Bar -->
+    <div class="bg-gray-800 rounded-lg p-4 mb-6 border border-gray-700">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center space-x-6">
+                <div>
+                    <span class="text-gray-400 text-sm">Welcome back,</span>
+                    <h3 class="text-xl font-bold text-green-400">{{ current_user.username }}</h3>
+                </div>
+                <div class="text-sm">
+                    <span class="text-gray-400">Goal:</span>
+                    <span id="user-goal" class="text-yellow-400 font-bold">Not Set</span>
+                </div>
+                <div class="text-sm">
+                    <span class="text-gray-400">BMI:</span>
+                    <span id="user-bmi" class="text-blue-400 font-bold">--</span>
+                </div>
+            </div>
+            <div class="flex space-x-4">
+                <a href="/profile" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg text-sm">
+                    Edit Profile
+                </a>
+                <button onclick="showGoalsModal()" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg text-sm">
+                    Set Goals
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Avatar Section -->
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+            <h2 class="text-2xl font-bold mb-4 text-center">Your Avatar</h2>
+            <div id="avatar-container" class="w-full h-80 bg-gray-900 rounded-lg flex items-center justify-center">
+                <div id="avatar-canvas" style="width: 100%; height: 100%;"></div>
+            </div>
+            <p class="text-center text-gray-400 mt-4 text-sm">Avatar reflects your fitness journey</p>
+        </div>
+        
+        <!-- Stats & Progress -->
+        <div class="space-y-6">
+            <!-- Level & XP -->
+            <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold">Level <span id="level" class="text-green-400">1</span></h2>
+                    <div class="text-right">
+                        <span class="text-gray-400">XP: </span>
+                        <span id="xp" class="text-yellow-400 font-bold">0</span>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-700 rounded-full h-4">
+                    <div id="xp-bar" class="bg-yellow-500 h-4 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <div class="flex justify-between mt-2 text-sm text-gray-400">
+                    <span>Streak: <span id="streak" class="text-orange-400 font-bold">0</span> days</span>
+                </div>
+            </div>
+            
+            <!-- Health Stats -->
+            <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+                <h2 class="text-2xl font-bold mb-4">Health Stats</h2>
+                
+                <div class="space-y-3">
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-red-400">Fat</span>
+                            <span id="fat-value">50</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-3">
+                            <div id="fat-bar" class="bg-red-500 h-3 rounded-full transition-all duration-500" style="width: 50%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-blue-400">Muscle</span>
+                            <span id="muscle-value">50</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-3">
+                            <div id="muscle-bar" class="bg-blue-500 h-3 rounded-full transition-all duration-500" style="width: 50%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-yellow-400">Energy</span>
+                            <span id="energy-value">100</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-3">
+                            <div id="energy-bar" class="bg-yellow-500 h-3 rounded-full transition-all duration-500" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-green-400">Health</span>
+                            <span id="health-value">100</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-3">
+                            <div id="health-bar" class="bg-green-500 h-3 rounded-full transition-all duration-500" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="space-y-6">
+            <!-- Daily Actions -->
+            <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+                <h2 class="text-2xl font-bold mb-4">Quick Actions</h2>
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="updateChoice('healthy_food')" class="bg-green-600 hover:bg-green-700 py-3 rounded-lg font-bold transition-all text-sm">
+                        <div>Healthy Food</div>
+                        <div class="text-xs opacity-75">+Energy</div>
+                    </button>
+                    <button onclick="updateChoice('junk_food')" class="bg-red-600 hover:bg-red-700 py-3 rounded-lg font-bold transition-all text-sm">
+                        <div>Junk Food</div>
+                        <div class="text-xs opacity-75">+Fat</div>
+                    </button>
+                    <button onclick="updateChoice('cardio')" class="bg-blue-600 hover:bg-blue-700 py-3 rounded-lg font-bold transition-all text-sm">
+                        <div>Cardio</div>
+                        <div class="text-xs opacity-75">-Fat</div>
+                    </button>
+                    <button onclick="updateChoice('strength')" class="bg-purple-600 hover:bg-purple-700 py-3 rounded-lg font-bold transition-all text-sm">
+                        <div>Strength</div>
+                        <div class="text-xs opacity-75">+Muscle</div>
+                    </button>
+                    <button onclick="updateChoice('rest')" class="bg-yellow-600 hover:bg-yellow-700 py-3 rounded-lg font-bold transition-all text-sm">
+                        <div>Rest</div>
+                        <div class="text-xs opacity-75">+Energy</div>
+                    </button>
+                    <button onclick="showWorkoutModal()" class="bg-indigo-600 hover:bg-indigo-700 py-3 rounded-lg font-bold transition-all text-sm">
+                        <div>Log Workout</div>
+                        <div class="text-xs opacity-75">+XP</div>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Smartwatch Sync -->
+            <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+                <h2 class="text-xl font-bold mb-4">Smartwatch Sync</h2>
+                
+                <div class="space-y-3">
+                    <select id="device-type" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-sm">
+                        <option value="">Select Device</option>
+                        <option value="fitbit">Fitbit</option>
+                        <option value="apple_watch">Apple Watch</option>
+                        <option value="garmin">Garmin</option>
+                        <option value="manual">Manual Entry</option>
+                    </select>
+                    
+                    <div id="manual-entry" class="space-y-2 hidden">
+                        <input type="number" id="steps" placeholder="Steps" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-sm">
+                        <input type="number" id="calories-burned" placeholder="Calories Burned" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-sm">
+                        <input type="number" id="active-minutes" placeholder="Active Minutes" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-sm">
+                    </div>
+                    
+                    <button onclick="syncSmartwatch()" class="w-full bg-blue-600 hover:bg-blue-700 py-2 rounded-lg font-bold transition-all text-sm">
+                        Sync Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Goals & Progress Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+        <!-- Fitness Goals -->
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold">Fitness Goals</h2>
+                <button onclick="showGoalsModal()" class="text-blue-400 hover:text-blue-300 text-sm">
+                    + Add Goal
+                </button>
+            </div>
+            <div id="goals-container" class="space-y-3">
+                <p class="text-gray-400">Loading goals...</p>
+            </div>
+        </div>
+        
+        <!-- Progress Reports -->
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold">Progress Reports</h2>
+                <button onclick="showProgressModal()" class="text-blue-400 hover:text-blue-300 text-sm">
+                    + Add Report
+                </button>
+            </div>
+            <div id="progress-container" class="space-y-3">
+                <p class="text-gray-400">Loading progress...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diet & Workout Plans -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+        <!-- Diet Recommendations -->
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+            <h2 class="text-2xl font-bold mb-4">Diet Recommendations</h2>
+            <div id="diet-container" class="space-y-3">
+                <p class="text-gray-400">Loading diet recommendations...</p>
+            </div>
+        </div>
+        
+        <!-- Workout Plans -->
+        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+            <h2 class="text-2xl font-bold mb-4">Workout Plans</h2>
+            <div id="workout-container" class="space-y-3">
+                <p class="text-gray-400">Loading workout plans...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="bg-gray-800 rounded-lg p-6 border border-gray-700 mt-6">
+        <h2 class="text-2xl font-bold mb-4">Leaderboard</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+                <h3 class="text-lg font-bold text-yellow-400 mb-3">Weekly</h3>
+                <div id="weekly-leaderboard" class="space-y-2">
+                    <p class="text-gray-400">Loading...</p>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold text-blue-400 mb-3">Monthly</h3>
+                <div id="monthly-leaderboard" class="space-y-2">
+                    <p class="text-gray-400">Loading...</p>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold text-green-400 mb-3">All Time</h3>
+                <div id="alltime-leaderboard" class="space-y-2">
+                    <p class="text-gray-400">Loading...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modals -->
+<!-- Goals Modal -->
+<div id="goals-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-gray-800 rounded-lg p-6 max-w-md w-full mx-4">
+        <h3 class="text-xl font-bold mb-4">Set Fitness Goal</h3>
+        <form id="goals-form" class="space-y-4">
+            <select id="goal-type" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2">
+                <option value="">Select Goal Type</option>
+                <option value="weight_loss">Weight Loss</option>
+                <option value="weight_gain">Weight Gain</option>
+                <option value="muscle_building">Muscle Building</option>
+                <option value="six_pack">Six Pack Abs</option>
+                <option value="biceps_strength">Biceps Strength</option>
+            </select>
+            <input type="number" id="goal-target" placeholder="Target Value" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2">
+            <input type="date" id="goal-date" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2">
+            <div class="flex space-x-3">
+                <button type="submit" class="flex-1 bg-green-600 hover:bg-green-700 py-2 rounded-lg font-bold">
+                    Save Goal
+                </button>
+                <button type="button" onclick="closeModal('goals-modal')" class="flex-1 bg-gray-600 hover:bg-gray-700 py-2 rounded-lg font-bold">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Progress Modal -->
+<div id="progress-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-gray-800 rounded-lg p-6 max-w-md w-full mx-4">
+        <h3 class="text-xl font-bold mb-4">Add Progress Report</h3>
+        <form id="progress-form" class="space-y-4">
+            <input type="number" id="progress-weight" placeholder="Weight (kg)" step="0.1" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2">
+            <input type="number" id="progress-bodyfat" placeholder="Body Fat %" step="0.1" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2">
+            <input type="number" id="progress-muscle" placeholder="Muscle Mass (kg)" step="0.1" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2">
+            <textarea id="progress-notes" placeholder="Progress Notes" rows="3" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2"></textarea>
+            <div class="flex space-x-3">
+                <button type="submit" class="flex-1 bg-green-600 hover:bg-green-700 py-2 rounded-lg font-bold">
+                    Save Report
+                </button>
+                <button type="button" onclick="closeModal('progress-modal')" class="flex-1 bg-gray-600 hover:bg-gray-700 py-2 rounded-lg font-bold">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Workout Modal -->
+<div id="workout-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-gray-800 rounded-lg p-6 max-w-md w-full mx-4">
+        <h3 class="text-xl font-bold mb-4">Log Workout</h3>
+        <form id="workout-form" class="space-y-4">
+            <select id="workout-type" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2">
+                <option value="cardio">Cardio</option>
+                <option value="strength">Strength Training</option>
+                <option value="hiit">HIIT</option>
+                <option value="yoga">Yoga</option>
+                <option value="sports">Sports</option>
+            </select>
+            <input type="number" id="workout-duration" placeholder="Duration (minutes)" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2">
+            <input type="number" id="workout-calories" placeholder="Calories Burned" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2">
+            <div class="flex space-x-3">
+                <button type="submit" class="flex-1 bg-green-600 hover:bg-green-700 py-2 rounded-lg font-bold">
+                    Log Workout
+                </button>
+                <button type="button" onclick="closeModal('workout-modal')" class="flex-1 bg-gray-600 hover:bg-gray-700 py-2 rounded-lg font-bold">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/static/js/gym-avatar.js"></script>
+<script src="/static/js/enhanced-dashboard.js"></script>
+{% endblock %}

@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <h1 class="text-4xl font-bold text-center mb-8 text-blue-700">Workout Plans</h1>
+    
+    <!-- Workout Overview -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h3 class="text-lg font-bold text-blue-700">Total Workouts</h3>
+            <p id="total-workouts" class="text-3xl font-bold mt-2">0</p>
+        </div>
+        <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h3 class="text-lg font-bold text-blue-700">This Week</h3>
+            <p id="week-workouts" class="text-3xl font-bold mt-2">0</p>
+        </div>
+        <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h3 class="text-lg font-bold text-blue-700">Calories Burned</h3>
+            <p id="total-calories" class="text-3xl font-bold mt-2">0</p>
+        </div>
+        <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h3 class="text-lg font-bold text-blue-700">Active Streak</h3>
+            <p id="workout-streak" class="text-3xl font-bold mt-2">0</p>
+        </div>
+    </div>
+
+    <!-- Quick Workout Start -->
+    <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm mb-8">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold text-slate-900">Quick Workout</h2>
+            <button onclick="showWorkoutModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
+                + Start Workout
+            </button>
+        </div>
+        
+        <!-- Quick Workout Templates -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div onclick="startQuickWorkout('cardio')" class="bg-slate-50 p-4 rounded-lg cursor-pointer border border-blue-100 hover:bg-blue-50 transition-all">
+                <h3 class="text-lg font-bold text-blue-700 mb-2">Cardio</h3>
+                <p class="text-sm text-slate-600">30 min HIIT</p>
+                <div class="mt-2 text-xs text-slate-500">~300 calories</div>
+            </div>
+            <div onclick="startQuickWorkout('strength')" class="bg-slate-50 p-4 rounded-lg cursor-pointer border border-blue-100 hover:bg-blue-50 transition-all">
+                <h3 class="text-lg font-bold text-blue-700 mb-2">Strength</h3>
+                <p class="text-sm text-slate-600">Upper Body</p>
+                <div class="mt-2 text-xs text-slate-500">~250 calories</div>
+            </div>
+            <div onclick="startQuickWorkout('legs')" class="bg-slate-50 p-4 rounded-lg cursor-pointer border border-blue-100 hover:bg-blue-50 transition-all">
+                <h3 class="text-lg font-bold text-blue-700 mb-2">Leg Day</h3>
+                <p class="text-sm text-slate-600">Lower Body</p>
+                <div class="mt-2 text-xs text-slate-500">~350 calories</div>
+            </div>
+            <div onclick="startQuickWorkout('core')" class="bg-slate-50 p-4 rounded-lg cursor-pointer border border-blue-100 hover:bg-blue-50 transition-all">
+                <h3 class="text-lg font-bold text-blue-700 mb-2">Core</h3>
+                <p class="text-sm text-slate-600">Abs & Core</p>
+                <div class="mt-2 text-xs text-slate-500">~200 calories</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommended Plans -->
+    <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm mb-8">
+        <h2 class="text-2xl font-bold mb-4 text-slate-900">Recommended for You</h2>
+        <div id="recommended-plans" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <p class="text-slate-500 col-span-3">Loading recommendations...</p>
+        </div>
+    </div>
+
+    <!-- Workout Programs -->
+    <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm mb-8">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold text-slate-900">Workout Programs</h2>
+            <div class="flex space-x-2">
+                <select id="program-filter" class="bg-white border border-blue-200 rounded-lg px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="">All Programs</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+            </div>
+        </div>
+        
+        <div id="workout-programs" class="space-y-4">
+            <p class="text-slate-500">Loading workout programs...</p>
+        </div>
+    </div>
+
+    <!-- Recent Workouts -->
+    <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold text-slate-900">Recent Workouts</h2>
+            <button onclick="refreshWorkouts()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm">
+                Refresh
+            </button>
+        </div>
+        
+        <div id="recent-workouts" class="space-y-4">
+            <p class="text-slate-500">Loading recent workouts...</p>
+        </div>
+    </div>
+</div>
+
+<!-- Workout Modal -->
+<div id="workout-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4 border border-blue-100 shadow-xl">
+        <h3 class="text-xl font-bold mb-4">Start Workout</h3>
+        <form id="workout-form" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium mb-2">Workout Type</label>
+                <select id="workout-type" required class="w-full bg-white border border-blue-200 rounded-lg px-4 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="">Select Workout Type</option>
+                    <option value="cardio">Cardio</option>
+                    <option value="strength">Strength Training</option>
+                    <option value="hiit">HIIT</option>
+                    <option value="yoga">Yoga</option>
+                    <option value="sports">Sports</option>
+                    <option value="legs">Leg Day</option>
+                    <option value="core">Core Workout</option>
+                    <option value="full_body">Full Body</option>
+                </select>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium mb-2">Duration (minutes)</label>
+                <input type="number" id="workout-duration" min="1" max="300" required placeholder="Enter duration" 
+                       class="w-full bg-white border border-blue-200 rounded-lg px-4 py-2 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium mb-2">Calories Burned (optional)</label>
+                <input type="number" id="workout-calories" min="0" placeholder="Estimated calories" 
+                       class="w-full bg-white border border-blue-200 rounded-lg px-4 py-2 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium mb-2">Notes (optional)</label>
+                <textarea id="workout-notes" rows="3" placeholder="How was your workout?" 
+                          class="w-full bg-white border border-blue-200 rounded-lg px-4 py-2 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div>
+            
+            <div class="flex space-x-3">
+                <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-bold">
+                    Start Workout
+                </button>
+                <button type="button" onclick="closeModal('workout-modal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 py-2 rounded-lg font-bold border border-slate-200">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Workout Details Modal -->
+<div id="workout-details-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 max-w-2xl w-full mx-4 max-h-screen overflow-y-auto border border-blue-100 shadow-xl">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-bold">Workout Details</h3>
+            <button onclick="closeModal('workout-details-modal')" class="text-slate-500 hover:text-slate-900">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="workout-details-content" class="space-y-4">
+            <!-- Dynamic content -->
+        </div>
+    </div>
+</div>
+
+<script src="/static/js/workout-plans.js"></script>
+{% endblock %}

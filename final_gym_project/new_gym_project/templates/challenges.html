@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <h1 class="text-4xl font-bold text-center mb-8 text-blue-700">Fitness Challenges</h1>
+    
+    <!-- Challenges Overview -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h3 class="text-lg font-bold text-blue-700">Active Challenges</h3>
+            <p id="active-challenges" class="text-3xl font-bold mt-2">0</p>
+        </div>
+        <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h3 class="text-lg font-bold text-blue-700">Completed</h3>
+            <p id="completed-challenges" class="text-3xl font-bold mt-2">0</p>
+        </div>
+        <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h3 class="text-lg font-bold text-blue-700">Success Rate</h3>
+            <p id="success-rate" class="text-3xl font-bold mt-2">0%</p>
+        </div>
+        <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm">
+            <h3 class="text-lg font-bold text-blue-700">Total Points</h3>
+            <p id="challenge-points" class="text-3xl font-bold mt-2">0</p>
+        </div>
+    </div>
+
+    <!-- Featured Challenge -->
+    <div class="bg-gradient-to-r from-blue-600 to-sky-500 rounded-lg p-6 border border-blue-200 mb-8">
+        <div class="flex justify-between items-start mb-4">
+            <div>
+                <h2 class="text-2xl font-bold text-white">Featured Challenge</h2>
+                <p class="text-blue-50 mt-1">Take on this week's special challenge!</p>
+            </div>
+            <span class="bg-white/20 text-white px-3 py-1 rounded text-sm font-bold">NEW</span>
+        </div>
+        
+        <div class="bg-white/15 p-6 rounded-lg border border-white/20">
+            <h3 class="text-xl font-bold text-white mb-2">30-Day Transformation</h3>
+            <p class="text-blue-50 mb-4">Complete 30 workouts in 30 days and transform your fitness level!</p>
+            
+            <div class="grid grid-cols-3 gap-4 mb-4">
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-white">30</div>
+                    <div class="text-sm text-blue-50">Workouts</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-white">500</div>
+                    <div class="text-sm text-blue-50">Points</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-white">5</div>
+                    <div class="text-sm text-blue-50">Days Left</div>
+                </div>
+            </div>
+            
+            <button onclick="joinChallenge(1)" class="bg-white text-blue-700 hover:bg-blue-50 px-6 py-2 rounded-lg font-bold">
+                Join Challenge
+            </button>
+        </div>
+    </div>
+
+    <!-- Available Challenges -->
+    <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm mb-8">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold text-slate-900">Available Challenges</h2>
+            <div class="flex space-x-2">
+                <select id="challenge-filter" class="bg-white border border-blue-200 rounded-lg px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="">All Challenges</option>
+                    <option value="strength">Strength</option>
+                    <option value="cardio">Cardio</option>
+                    <option value="endurance">Endurance</option>
+                    <option value="weight_loss">Weight Loss</option>
+                </select>
+            </div>
+        </div>
+        
+        <div id="available-challenges" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <p class="text-slate-500 col-span-2">Loading challenges...</p>
+        </div>
+    </div>
+
+    <!-- Your Active Challenges -->
+    <div class="bg-white rounded-lg p-6 border border-blue-100 shadow-sm mb-8">
+        <h2 class="text-2xl font-bold mb-4 text-slate-900">Your Active Challenges</h2>
+        <div id="your-challenges" class="space-y-4">
+            <p class="text-slate-500">No active challenges. Join one to get started!</p>
+        </div>
+    </div>
+
+    <!-- Challenge History -->
+    <!--<div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+        <h2 class="text-2xl font-bold mb-4">Challenge History</h2>
+        <div id="challenge-history" class="space-y-3">
+            <p class="text-gray-400">No completed challenges yet</p>
+        </div>
+    </div>
+</div>
+
+<!-- Challenge Details Modal -->
+<div id="challenge-details-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 max-w-2xl w-full mx-4 max-h-screen overflow-y-auto border border-blue-100 shadow-xl">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-bold text-slate-900">Challenge Details</h3>
+            <button onclick="closeModal('challenge-details-modal')" class="text-slate-500 hover:text-slate-900">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="challenge-details-content" class="space-y-4">
+            <!-- Dynamic content -->
+        </div>
+    </div>
+</div>
+
+<script src="/static/js/challenges.js"></script>
+{% endblock %}
